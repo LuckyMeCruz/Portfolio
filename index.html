@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>John Doe — Retro Arcade Portfolio</title>
+    <meta name="description" content="Personal portfolio styled like a retro arcade cabinet with CRT vibes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141428'/%3E%3Ccircle cx='22' cy='22' r='6' fill='%23ff2d55'/%3E%3Ccircle cx='42' cy='22' r='6' fill='%232d7bff'/%3E%3Crect x='18' y='40' width='28' height='6' rx='3' fill='%2386ffc8'/%3E%3C/svg%3E">
+</head>
+<body>
+    
+    <div class="cabinet">
+        <div class="cabinet-top">
+            <div class="speaker left"></div>
+            <div class="marquee" aria-label="Arcade marquee">JOHN LESTER LUIS CRUZ</div>
+            <div class="speaker right"></div>
+        </div>
+
+        <div class="screen-bezel">
+            <div class="screen crt" role="main" aria-live="polite">
+                <header class="hud">
+                    <div class="hud-left">
+                        <span class="coin">CREDITS: <span id="credits">00</span></span>
+                    </div>
+                    <div class="hud-right">
+                        <span class="level">LVL 69</span>
+                        <button id="logout-btn" class="menu-item" style="display:none" aria-hidden="true" title="Logout to Start">LOGOUT</button>
+                    </div>
+                </header>
+
+                <nav class="menu" aria-label="Main menu">
+                    <button class="menu-item active" data-target="login">START</button>
+                    <button class="menu-item" data-target="about">ABOUT</button>
+                    <button class="menu-item" data-target="projects">PROJECTS</button>
+                    <button class="menu-item" data-target="skills">SKILLS</button>
+                    <button class="menu-item" data-target="contact">CONTACT</button>
+                </nav>
+
+                <section id="login" class="panel active login-panel" tabindex="0" aria-label="Login">
+                    <div class="login-inner">
+                        <div class="avatar-wrap">
+                            <img id="avatar" src="assets/avatar.png" alt="Avatar" onerror="this.style.display='none'">
+                            <div class="avatar-fallback" aria-hidden="true"></div>
+                        </div>
+                        <h1 class="start-title">INSERT 5 COINS</h1>
+                        <p class="start-sub">Press C to add credit • Enter to Start</p>
+                        <p class="start-credits">CREDITS: <span id="login-credits">00</span></p>
+                    </div>
+                </section>
+
+                <section id="about" class="panel" tabindex="0">
+                    <div class="panel-title-wrap">
+                        <h1>WELCOME PLAYER 1</h1>
+                        <button id="about-edit" class="edit-btn" style="display:none" aria-hidden="true" title="Edit About">✎</button>
+                    </div>
+                    <div class="panel-body" id="about-body">
+                        <p>I'm John Doe, a developer who loves building delightful web experiences.
+                        This portfolio is inspired by classic arcade machines: use Arrow keys to navigate, Enter to select, and Esc to return.</p>
+                    </div>
+                </section>
+
+                <section id="projects" class="panel" tabindex="0">
+                    <h2>PROJECTS</h2>
+                    <div style="margin-bottom: 0.5rem; display:flex; gap:0.5rem; align-items:center;">
+                        <button id="upload-btn" class="menu-item" aria-label="Upload project" title="Upload project" style="display:none" aria-hidden="true">+</button>
+                    </div>
+                    <div id="projects-grid" class="cards"></div>
+                </section>
+
+                <section id="skills" class="panel" tabindex="0">
+                    <div class="panel-title-wrap">
+                        <h2>SKILLS</h2>
+                        <button id="skills-edit" class="edit-btn" style="display:none" aria-hidden="true" title="Edit Skills">✎</button>
+                    </div>
+                    <div class="panel-body" id="skills-body">
+                        <ul id="skills-list" class="skills"></ul>
+                    </div>
+                </section>
+
+                <section id="contact" class="panel" tabindex="0">
+                    <div class="panel-title-wrap">
+                        <h2>CONTACT</h2>
+                        <button id="contact-edit" class="edit-btn" style="display:none" aria-hidden="true" title="Edit Contact">✎</button>
+                    </div>
+                    <div class="panel-body" id="contact-body">
+                        <p>Email: <a href="mailto:johnlesterluiscruz@gmail.com">johnlesterluiscruz@gmail.com</a></p>
+                        <p>GitHub: <a href="https://github.com/LuckyMeCruz" target="_blank" rel="noreferrer noopener">LuckyMeCruz</a></p>
+                        <p>Facebook: <a href="https://www.facebook.com/LuisDanday" target="_blank" rel="noreferrer noopener">Luis Cruz</a></p>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Modal for uploading a project -->
+        <div id="modal-overlay" class="modal-overlay" hidden style="display:none" aria-hidden="true">
+            <div class="modal">
+                <div class="modal-title">ADD PROJECT</div>
+                <form id="project-form">
+                    <label>
+                        <span>Name</span>
+                        <input id="proj-name" type="text" required maxlength="80" />
+                    </label>
+                    <label>
+                        <span>Description</span>
+                        <textarea id="proj-desc" rows="3" maxlength="240"></textarea>
+                    </label>
+                    <label>
+                        <span>Tags (comma separated)</span>
+                        <input id="proj-tags" type="text" placeholder="e.g. Web, Game" />
+                    </label>
+                    <label>
+                        <span>URL</span>
+                        <input id="proj-url" type="url" required placeholder="https://example.com" />
+                    </label>
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-modal" class="menu-item">CANCEL</button>
+                        <button type="button" id="delete-project" class="menu-item" style="display:none" aria-hidden="true">DELETE</button>
+                        <button type="submit" class="menu-item">SAVE</button>
+                    </div>
+                    <div id="form-error" class="form-error" role="alert" hidden></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal for editing panels (About/Skills/Contact) -->
+        <div id="panel-modal-overlay" class="modal-overlay" hidden style="display:none" aria-hidden="true">
+            <div class="modal">
+                <div class="modal-title" id="panel-modal-title">EDIT</div>
+                <form id="panel-form">
+                    <div id="panel-text-fields">
+                        <label>
+                            <span>Content</span>
+                            <textarea id="panel-text" rows="8" placeholder="Type content... (plain text)"></textarea>
+                        </label>
+                        <div class="form-hint" style="font-size:0.65rem;color:#cbe8ff;opacity:.9">For Skills: separate items with commas.</div>
+                    </div>
+                    <div id="panel-contact-fields" style="display:none">
+                        <label>
+                            <span>Name</span>
+                            <input id="contact-name" type="text" placeholder="e.g. GitHub" />
+                        </label>
+                        <label>
+                            <span>Link (URL)</span>
+                            <input id="contact-url" type="url" placeholder="https://..." />
+                        </label>
+                        <label>
+                            <span>Href name (anchor text)</span>
+                            <input id="contact-anchor" type="text" placeholder="e.g. LuckyMeCruz" />
+                        </label>
+                        <div class="form-hint" style="font-size:0.65rem;color:#cbe8ff;opacity:.9">Adds one contact entry. You can add multiple one by one.</div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="panel-cancel" class="menu-item">CANCEL</button>
+                        <button type="submit" class="menu-item">SAVE</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="control-panel" aria-label="Arcade controls">
+            <div class="joystick">
+                <div class="stick"></div>
+                <div class="ball"></div>
+            </div>
+            <div class="buttons">
+                <div class="btn-wrap">
+                    <div class="btn red" aria-label="A"></div>
+                    <div class="btn-label">A</div>
+                </div>
+                <div class="btn-wrap">
+                    <div class="btn blue" aria-label="B"></div>
+                    <div class="btn-label">B</div>
+                </div>
+                <div class="btn-wrap">
+                    <div class="btn green" id="btn-enter" aria-label="Select"></div>
+                    <div class="btn-label">Select</div>
+                </div>
+            </div>
+            <div class="coin-slot-wrap">
+                <img id="coin-slot" src="assets/coin-slot.png" alt="Coin slot" title="Insert Coin" onerror="this.style.display='none'">
+            </div>
+        </div>
+
+        <footer class="foot">
+            <span>© <span id="year"></span> LuckyMeCruz</span>
+        </footer>
+    </div>
+
+    <noscript>
+        This site works best with JavaScript enabled for keyboard navigation and effects.
+    </noscript>
+
+    <script src="script.js"></script>
+</body>
+</html>
